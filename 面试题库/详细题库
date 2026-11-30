@@ -1,4 +1,4 @@
-# AI 应用与 Agent 开发核心面试题库（Python + Java 双栈脱水精选版 · 共 127 题）
+# AI 应用与 Agent 开发核心面试题库（Python + Java 双栈脱水精选版 · 共 129 题）
 
 > 已剔除纯算法预训练/分布式算子、传统 NLP 考古题及特定开源工具私有配置噪音，并合并重复问法，100% 聚焦 **Python Agent 应用开发岗**与 **Java AI 应用开发岗**高频真题。
 
@@ -15,6 +15,7 @@
 7. 什么是 Reflexion？它和 ReAct 有什么区别？如何提升 Agent 的自我纠错能力？
 8. 什么是思维树（Tree of Thoughts）和自洽性（Self-Consistency）？相比普通 CoT 有什么优势？
 9. 请解释 Tool Calling（工具调用）的完整链路：工具是怎么定义的、LLM 怎么调用它、结果怎么回传？
+    - 回答：https://share.gemini.google/iZfDc8XmpzPi
 10. 大模型的结构化输出（Structured Output）指的是什么？JSON Mode 和 Function Calling 有什么区别？
 11. 不同的 LLM Provider 对 Tool Schema 的支持不完全一致，你会怎么处理这种差异？
 12. Agent 死循环问题有遇到过吗？在 Agent 系统中如何设计优雅的终止条件与防死循环策略？
@@ -121,7 +122,7 @@
 98. 如何将已有的业务应用或本地工具转换成标准 MCP Server 服务？
 99. 什么是 AI Agent 中的 `Skills`（技能包）？渐进式技能披露解决了工具过多时的什么问题？
 100. `Skill`、`Plugin`、`MCP`、`AGENTS.md` 各自定位是什么？什么场景下该用哪个？
-101. 什么是 A2A（Agent-to-Agent）协议与 `Agent Card`？它和 MCP 协议是什么关系，如何协同工作？
+101. 什么是 A2A（Agent-to-Agent）协议？它的五大设计原则、核心架构（含 `Agent Card`）及工作流程是怎样的，如何与 MCP 协议协同工作？
 
 ---
 
@@ -158,3 +159,5 @@
 125. 大模型应用上线后需要监控哪些核心线上指标，如何做单次任务与多租户成本归因？
 126. 在不降低输出质量的前提下，系统性降低大模型应用 50% 推理与调用成本有哪些实战手段？
 127. 常见私有化推理常识：什么是 `vLLM`、`Ollama`、模型量化（INT8/FP8/AWQ/GGUF）、模型蒸馏与 `KV Cache` / `PagedAttention`？
+128. 什么是 Manus / OpenManus？它们的核心架构、沙箱执行机制与实现原理是什么？
+129. AutoGPT 如何实现自主决策？它与现代 ReAct / LangGraph 编排范式有什么演进差异？
