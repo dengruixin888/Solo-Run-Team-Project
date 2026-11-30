@@ -31,10 +31,10 @@ def calculate_profit(params: ProfitInput) -> ProfitOutput:
 
 if __name__ == "__main__":
     print(ProfitInput.model_json_schema())
-    params = ProfitInput(selling_price=100, product_cost=30, shipping_cost=6, platform_fee_rate=0.05, return_rate=0.20)
-    result = calculate_profit(params)
-    print(result)
-    try:
-        ProfitInput(selling_price=100, product_cost=30, shipping_cost=6, platform_fee_rate=0.05, return_rate=20)
-    except ValidationError as e:
-        print(e)
+    # params = ProfitInput(selling_price=100, product_cost=30, shipping_cost=6, platform_fee_rate=0.05, return_rate=0.20)
+    # result = calculate_profit(params)
+    # print(result)
+    # try:
+    #     ProfitInput(selling_price=100, product_cost=30, shipping_cost=6, platform_fee_rate=0.05, return_rate=20)
+    # except ValidationError as e:
+    #     print(e)

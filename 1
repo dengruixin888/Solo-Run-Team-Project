@@ -1,0 +1,88 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate_profit",
+      "description": "电商商品单均利润核算与风险评级工具。根据售价、进价、运费、平台扣点与退货率，计算单均真实净利、真实净利率、保本最低售价及红黄绿灯风险等级。",
+      "parameters": {
+        "properties": {
+          "selling_price": {
+            "description": "售价，必须大于0，单位：元",
+            "exclusiveMinimum": 0,
+            "title": "Selling Price",
+            "type": "number"
+          },
+          "product_cost": {
+            "description": "进价，必须大于0，单位：元",
+            "exclusiveMinimum": 0,
+            "title": "Product Cost",
+            "type": "number"
+          },
+          "shipping_cost": {
+            "description": "运费，大于等于0，单位：元",
+            "minimum": 0,
+            "title": "Shipping Cost",
+            "type": "number"
+          },
+          "platform_fee_rate": {
+            "description": "平台服务费率，大于0且小于1,0到1之间的小数比例，例如5%请传0.05",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Platform Fee Rate",
+            "type": "number"
+          },
+          "return_rate": {
+            "description": "退货率，大于等于0且小于1,0到1之间的小数比例，例如5%请传0.05",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Return Rate",
+            "type": "number"
+          }
+        },
+        "required": [
+          "selling_price",
+          "product_cost",
+          "shipping_cost",
+          "platform_fee_rate",
+          "return_rate"
+        ],
+        "title": "ProfitInput",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_compliance",
+      "description": "电商卖点与小红书文案违禁词合规审查工具。根据商品类目检测广告法极限词与类目高危词，返回命中词列表及修改建议。",
+      "parameters": {
+        "properties": {
+          "text": {
+            "description": "待审查的商品卖点或小红书文案，必须为非空字符串",
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "category": {
+            "default": "general",
+            "description": "商品类目：beauty(美妆)、food(食品)、apparel(服饰)、general(通用百货)",
+            "enum": [
+              "beauty",
+              "food",
+              "apparel",
+              "general"
+            ],
+            "title": "Category",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ComplianceInput",
+        "type": "object"
+      }
+    }
+  }
+]

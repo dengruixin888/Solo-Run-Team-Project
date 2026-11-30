@@ -14,18 +14,19 @@
 
 ## 2. 当前动态进度
 - **当前所处阶段**：`阶段 1：原生 Agent 内核期`
-- **当前聚焦步**：提交 `profit_calc` 与 `compliance_guard` 到 Git；实现统一工具注册与安全分发器 `tools/registry.py`（自动导出 OpenAI `tools` JSON Schema + 白名单路由 + 校验异常转文本 `Observation`），并演练真题 `#102`、`#105`、`#107`。
+- **当前聚焦步**：安装 `openai` SDK 并配置本地 `.env` 密钥，在 `agent/react_agent.py` 中零框架手搓原生 `ReAct` 自愈循环内核（含 `tool_call_id` 配对、错参回传自愈与 `max_steps` 熔断，关联真题 `#5`、`#6`、`#17`）。
 - **已完成里程碑**：
   - ✅ **[M1.1] 工程底座初始化与 Agent 边界厘清**：完成 `.venv`（`Python 3.14.9`）、`.gitignore`、`.env.example` 与分层目录搭建，吃透 `Workflow` vs `Agent` 控制流归属权与数值幻觉本质。
   - ✅ **[M1.2] Pydantic 强类型契约与零容错利润核算工具**：完成 `schemas/profit.py` 与 `tools/profit_calc.py` 开发与边界排雷，掌握 `Function Calling` 四步底层链路与 `Auto-fix Loop` 防死循环设计。
   - ✅ **[M1.3] 违禁词合规护栏工具落地**：完成 `schemas/compliance.py` 与 `tools/compliance_guard.py`，代码排版与类型注解全面对齐 PEP 8 企业级规范。
+  - ✅ **[M1.4] 统一工具注册表与安全分发桥梁**：完成 `tools/registry.py`（`@dataclass ToolSpec` 白名单路由 + `model_validate_json` 一步反序列化校验 + 异常转自然语言 `Observation`），跑通 5 组正常与异常拦截自测。
 
 ---
 
 ## 3. 能力画像与面试储备
 - **初始背景**：具备 **Java 编程基础**，熟悉面向对象、强类型与基础控制流；零 Agent 开发经验，坚持亲手敲代码吃透底层。
-- **精选题库通关进度（共 129 题）**：`5 / 129`（已掌握题号：`#1`、`#3`、`#9`、`#12`、`#13`；满分答法已归档至 `INTERVIEW_NOTES.md`）
-- **当前带教侧重**：巩固 Python 集合/字典与类型注解（`list[str]`、默认参数），构建多工具箱以支撑下一步原生 SDK `ReAct` 循环实战。
+- **精选题库通关进度（共 129 题）**：`8 / 129`（已掌握题号：`#1`、`#3`、`#9`、`#12`、`#13`、`#102`、`#105`、`#107`；满分答法已归档至 `INTERVIEW_NOTES.md`）
+- **当前带教侧重**：从纯本地工具层跨入真实大模型多轮消息协议（`system` / `user` / `assistant(tool_calls)` / `tool` 严格顺序配对）与原生 `ReAct` 闭环实现。
 
 ---
 

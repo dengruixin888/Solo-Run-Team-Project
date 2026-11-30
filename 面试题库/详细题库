@@ -11,7 +11,9 @@
 3. 请举例说明假设在电商系统中，哪些功能适合直接使用大模型完成，哪些需要结合工程化手段？
 4. AI Agent 的核心组件有哪些？感知、决策、执行、记忆各自的作用是什么？
 5. 什么是 Agent Loop（智能体循环）？一个典型的 Agent Loop 包含哪些步骤？
+    - 回答：https://share.gemini.google/RaghaqwcBG23
 6. 什么是 CoT 思维链和 ReAct 模式？它们如何提高 AI 推理与自主规划能力？
+    - 回答：https://share.gemini.google/Qi7in5fG6Xcr
 7. 什么是 Reflexion？它和 ReAct 有什么区别？如何提升 Agent 的自我纠错能力？
 8. 什么是思维树（Tree of Thoughts）和自洽性（Self-Consistency）？相比普通 CoT 有什么优势？
 9. 请解释 Tool Calling（工具调用）的完整链路：工具是怎么定义的、LLM 怎么调用它、结果怎么回传？
@@ -133,9 +135,11 @@
 ## 模块五：AI 安全护栏、人在环路与高可用系统架构（#102 ~ #117）
 
 102. 什么是 AI 护栏（Guardrails）技术？为什么说“安全治理绝不是写一句 System Prompt 就能解决的”？
+    -回答：https://share.gemini.google/0RpXPg4gMdEX
 103. 什么是 Prompt 注入攻击（直接注入 vs 间接 Prompt 注入）？为什么 RAG 和外部数据采集型 Agent 更容易中招？
 104. 如何防止外部评论、网页或 RAG 检索结果中的恶意指令污染 Agent 决策？有哪些代码级强制防御手段？
 105. AI 应用中的输入输出内容合规审核应该怎么做？确定性规则词库、分类模型与 LLM Judge 怎么配合？
+    -答案：https://share.gemini.google/CVJ1TR2T3x0A
 106. 什么是 AI 应用中的人在环路（Human-in-the-Loop）？哪些高危或高成本场景必须强制人工确认？
 107. 如何设计 AI Agent 的工具权限分级、工具白名单与最小暴露策略？为什么命令封装或工作目录本身不是完整的安全边界？
     -回答：https://share.gemini.google/u0lNrFuoJWYH
