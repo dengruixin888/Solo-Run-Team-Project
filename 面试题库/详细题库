@@ -19,12 +19,14 @@
 10. 大模型的结构化输出（Structured Output）指的是什么？JSON Mode 和 Function Calling 有什么区别？
 11. 不同的 LLM Provider 对 Tool Schema 的支持不完全一致，你会怎么处理这种差异？
 12. Agent 死循环问题有遇到过吗？在 Agent 系统中如何设计优雅的终止条件与防死循环策略？
-13. 什么是自动修复循环（Auto-fix Loop）？工具参数错误或执行失败时的回传重试与退出策略怎么设计？
+    -回答：https://share.gemini.google/VJpggApTwtKR
+13.什么是 AI 编程中的自动修复循环（Auto-fix Loop）？它的工作流程和退出策略怎么设计？
 14. 如何为 AI Agent 系统设计 System Prompt？如果 System Prompt 越来越长，你会怎么处理？
 15. 提示词（Prompt）的基本结构包括哪些部分？分隔符、约束条件与负面提示词分别有什么作用？
 16. 什么是 Few-shot Learning？Zero-shot、One-shot、Few-shot 有什么区别？如何选择高质量示例？
 17. `temperature` 和 `top_p` 参数有什么作用？在不同业务场景（如精确参数提取 vs 营销文案生成）如何选择合适的值？
 18. 什么是 AI 幻觉（Hallucination）？大模型为什么会产生幻觉？在工程架构和提示词层面各有哪些缓解方法？
+    -回答：https://share.gemini.google/vQ8NQbMrkgzK
 19. 什么是上下文工程（Context Engineering）？为什么说它是决定 Agent 上限的核心工程技能？
 20. 什么是 Agent 的上下文窗口（Context Window）？为什么它是 Agent 工程中最核心的约束？
 21. 当对话历史超出上下文窗口时，有哪些上下文压缩（Context Compaction）与裁剪策略？各自的优缺点是什么？
@@ -71,7 +73,9 @@
 57. LangChain 和 LlamaIndex 有什么区别？各自适合什么场景，如何结合使用？
 58. 【Java 双栈】什么是 Spring AI 框架？它有哪些核心特性？你在项目中是如何利用 Spring AI 开发应用的？
 59. 【Java 双栈】如何利用 Spring AI 实现工具调用（Tool Calling）？
+    -回答：https://share.gemini.google/psuf2kZQJhVx
 60. 【Java 双栈】Spring AI 是怎么实现大模型结构化输出（Structured Output）的？
+    -回答：https://share.gemini.google/QNkjO8Z5xjLs
 61. 【Java 双栈】在 Spring AI 框架中如何集成 MCP（Model Context Protocol）？
 62. 【Java 双栈】什么是 Spring AI 提出的模块化 RAG 架构？预检索、检索和后检索阶段各自负责什么？
 63. 【Java 双栈】如何基于 Spring AI 实现查询重写（Query Rewriting）、上下文查询增强以及 `Re-Reading Advisor`？
@@ -134,6 +138,7 @@
 105. AI 应用中的输入输出内容合规审核应该怎么做？确定性规则词库、分类模型与 LLM Judge 怎么配合？
 106. 什么是 AI 应用中的人在环路（Human-in-the-Loop）？哪些高危或高成本场景必须强制人工确认？
 107. 如何设计 AI Agent 的工具权限分级、工具白名单与最小暴露策略？为什么命令封装或工作目录本身不是完整的安全边界？
+    -回答：https://share.gemini.google/u0lNrFuoJWYH
 108. MCP Server 或外部插件接入时有哪些供应链安全风险？如何防范敏感信息泄露与做好安全审计日志？
 109. 什么是 OWASP Top 10 for LLM Applications 与红队测试（Red Teaming）？如何把安全测试纳入 CI/CD？
 110. 为什么 Agent 系统（尤其是带外部写操作或扣费动作的工具）特别需要幂等性（Idempotency）？工具已产生副作用时怎么处理？
@@ -144,7 +149,7 @@
 115. 如何设计 AI 应用的成本预算熔断与计费系统（例如防止单次异常死循环打爆账单、任务失败免扣额度）？
 116. 场景架构设计：如何设计一个高可靠的企业知识库问答 / 智能客服（含转人工升级机制）/ 智能工单助手系统？
 117. 场景架构设计：在金融、医疗或电商经营测算等对数字与合规零容错的场景中，如何平衡 AI 提效与幻觉风险？
-
+    -回答：https://share.gemini.google/XWv6LMgrYBnF
 ---
 
 ## 模块六：AgentOps / LLMOps 可观测性、评测（Evals）与成本优化（#118 ~ #127）

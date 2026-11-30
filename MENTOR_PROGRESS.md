@@ -14,16 +14,18 @@
 
 ## 2. 当前动态进度
 - **当前所处阶段**：`阶段 1：原生 Agent 内核期`
-- **当前聚焦步**：提交 `__init__.py` 命名修正使 Git 工作区干净；安装 `pydantic` 基础依赖，亲手实现强类型契约 `schemas/profit.py` 与零容错利润核算工具 `tools/profit_calc.py`（关联真题 `#9`、`#18`、`#59`、`#60`、`#117`）。
+- **当前聚焦步**：提交 `profit_calc` 与 `compliance_guard` 到 Git；实现统一工具注册与安全分发器 `tools/registry.py`（自动导出 OpenAI `tools` JSON Schema + 白名单路由 + 校验异常转文本 `Observation`），并演练真题 `#102`、`#105`、`#107`。
 - **已完成里程碑**：
   - ✅ **[M1.1] 工程底座初始化与 Agent 边界厘清**：完成 `.venv`（`Python 3.14.9`）、`.gitignore`、`.env.example` 与分层目录搭建，吃透 `Workflow` vs `Agent` 控制流归属权与数值幻觉本质。
+  - ✅ **[M1.2] Pydantic 强类型契约与零容错利润核算工具**：完成 `schemas/profit.py` 与 `tools/profit_calc.py` 开发与边界排雷，掌握 `Function Calling` 四步底层链路与 `Auto-fix Loop` 防死循环设计。
+  - ✅ **[M1.3] 违禁词合规护栏工具落地**：完成 `schemas/compliance.py` 与 `tools/compliance_guard.py`，代码排版与类型注解全面对齐 PEP 8 企业级规范。
 
 ---
 
 ## 3. 能力画像与面试储备
 - **初始背景**：具备 **Java 编程基础**，熟悉面向对象、强类型与基础控制流；零 Agent 开发经验，坚持亲手敲代码吃透底层。
-- **精选题库通关进度（共 129 题）**：`2 / 129`（已掌握题号：`#1`、`#3`；满分答法已归档至 `INTERVIEW_NOTES.md`）
-- **当前带教侧重**：借助 Java `DTO / Bean Validation` 直觉，掌握 Python 3.10+ 类型注解与 Pydantic v2 `BaseModel` / JSON Schema 导出机制。
+- **精选题库通关进度（共 129 题）**：`5 / 129`（已掌握题号：`#1`、`#3`、`#9`、`#12`、`#13`；满分答法已归档至 `INTERVIEW_NOTES.md`）
+- **当前带教侧重**：巩固 Python 集合/字典与类型注解（`list[str]`、默认参数），构建多工具箱以支撑下一步原生 SDK `ReAct` 循环实战。
 
 ---
 
@@ -34,3 +36,6 @@
 - **踩坑 2：Git 空目录不追踪机制**
   - **现象**：新建空文件夹后 `git status` 无显示。
   - **根因与规范**：Git 仅追踪文件对象；代码包通过 `__init__.py` 入库，纯数据目录（`data/`）通过 `.gitkeep` 占位入库。
+- **踩坑 3：Pydantic 边界过严导致亏损场景崩溃 & `description` 量纲误导模型**
+  - **现象**：`ProfitOutput` 误设 `ge=0` 导致亏本负数无法返回；`return_rate` 设 `le=1` 埋下除零隐患，且 `description` 复制粘贴残留“单位：元”。
+  - **根因与规范**：出参契约须覆盖真实业务负向区间（亏损净利 `< 0`）；分母相关比率须用开区间 `lt=1`；`Field(description=...)` 会随 JSON Schema 直接喂给大模型，必须写清量纲与正例（如 `0.05`）。
