@@ -1,3 +1,4 @@
+import json
 import os
 from typing import Any
 from dotenv import load_dotenv
@@ -29,8 +30,25 @@ SYSTEM_PROMPT = """你是一位资深的「电商与小红书闭环运营专家�
 2. 【文案合规纪律】：凡输出商品卖点或小红书种草文案前，必须先调用 `check_compliance` 工具进行违禁词审查。若返回结果中 `is_compliant` 为 `false`，你必须根据 `suggestion` 提示删改所有违规词，并**再次调用 `check_compliance` 复检**，直到 `is_compliant` 变为 `true` 为止，才能向用户输出最终运营报告。"""
 
 
-# ==================== 3. ReAct 核心推理与行动循环 ====================
-def run_react_agent(user_prompt: str, max_steps: int = 6) -> str:
+# ==================== 3. 参数哈希 ====================
+def _build_tool_fingerprint(tool_name: str, raw_args: str) -> tuple[str, str]:
+    """
+    为工具调用生成唯一指纹 (tool_name, normalized_args)，用于识别重复错误调用。
+    """
+    try:
+        # 1. 先反序列化再按 key 排序序列化，消除 {"a":1,"b":2} 与 {"b":2,"a":1} 的顺序差异
+        parsed = json.loads(raw_args)
+        normalized = json.dumps(parsed, sort_keys=True, ensure_ascii=False)
+    except json.JSONDecodeError:
+        # 2. 兜底：如果模型输出了非法 JSON（如截断、缺引号），退回去除首尾空白的原始字符串
+        normalized = raw_args.strip()
+
+    # Python 的 tuple 不可变且天然可哈希，可直接作为 dict 的 key
+    return (tool_name, normalized)
+
+
+# ==================== 4. ReAct 核心推理与行动循环 ====================
+def run_react_agent(user_prompt: str, max_steps: int = 20) -> str:
     """
     函数作用：驱动大模型执行 Thought -> Action -> Observation 循环，
     自动调度工具并在达成目标后输出最终回复；超过最大步数则触发安全熔断。
@@ -40,6 +58,9 @@ def run_react_agent(user_prompt: str, max_steps: int = 6) -> str:
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_prompt},
     ]
+
+    # 维护 (工具名, 归一化参数) -> 失败次数 的映射，用于防死循环熔断
+    failed_counts: dict[tuple[str, str], int] = {}
 
     # range(1, max_steps + 1) 生成 1 到 max_steps 的整数序列，限制最大循环次数防止死循环烧钱
     for step in range(1, max_steps + 1):
@@ -72,16 +93,30 @@ def run_react_agent(user_prompt: str, max_steps: int = 6) -> str:
             tool_args = tc.function.arguments
             print(f"[Action] 调用工具: {tool_name} | 参数: {tool_args}")
 
-            # 交给注册中心安全执行（含白名单拦截与 Pydantic 参数校验）
-            observation = execute_tool(tool_name, tool_args)
-            print(f"[Observation] 工具返回: {observation}")
+            # 交给注册中心安全执行（返回包含 ok 与 content 的结构化结果）
+            result = execute_tool(tool_name, tool_args)
+            print(f"[Observation] ok={result.is_ok} | 工具返回: {result.content}")
 
-            # 把工具执行结果封装成 role="tool" 消息塞回上下文，并绑定 tool_call_id
+            if not result.is_ok:
+                fingerprint = _build_tool_fingerprint(tool_name, tool_args)
+                failed_counts[fingerprint] = failed_counts.get(fingerprint, 0) + 1
+
+                # 一旦同一错误参数累计/重复失败 >= 2 次，立刻提前熔断
+                if failed_counts[fingerprint] >= 2:
+                    print(f"[Circuit Breaker] 触发熔断: {fingerprint}")
+                    return (
+                        f"在调用 `{tool_name}` 时连续 {failed_counts[fingerprint]} 次出现相同参数异常，"
+                        f"已触发安全熔断并停止重试。\n"
+                        f"最后一次报错：{result.content}\n"
+                        f"请核对或补充相关关键数据后重新提问。"
+                    )
+
+            # 执行成功，或首次失败（计数 < 2）时，正常将结果封装为 role="tool" 回传给模型
             messages.append(
                 {
                     "role": "tool",
                     "tool_call_id": tc.id,
-                    "content": observation,
+                    "content": result.content,
                 }
             )
 

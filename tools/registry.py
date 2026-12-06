@@ -24,7 +24,14 @@ class ToolSpec:
     input_model: type[BaseModel]  # type[...] 表示存的是“类本身”（类似 Java 的 Class<? extends BaseModel>），不是实例
     func: Callable[[Any], BaseModel]  # 存的是“函数引用”（接收任意参数，返回 BaseModel 子类实例）
 
+# ==================== 2. 定义输出信息类 ====================
+@dataclass
+class ToolExecutionResult:
+    """把「成功与否的布尔标记」和「返回给模型的文本内容」分开！"""
 
+    is_ok:bool #是否执行成功
+    content:str #成功时是结果 JSON，失败时是给模型看的错误提示
+    error_type:str|None #失败分类，如 "UNKNOWN_TOOL"、"VALIDATION_ERROR"，成功时为 None——方便后面做错误分级和审计日志
 # ==================== 3. 工具白名单注册表 ====================
 # dict[str, ToolSpec] 对应 Java 的 Map<String, ToolSpec>
 # 只有注册在这里的工具，大模型才有权调用（白名单机制，防越权）
@@ -72,7 +79,7 @@ def get_openai_tools() -> list[dict[str, Any]]:
 
 
 # ==================== 5. 安全执行工具的统一入口 ====================
-def execute_tool(name: str, raw_arguments: str) -> str:
+def execute_tool(name: str, raw_arguments: str) -> ToolExecutionResult:
     """
     函数作用：接收大模型返回的工具名和 JSON 参数字符串，按“白名单检查 -> 参数校验 -> 执行函数 -> 转 JSON 返回”
     的流程安全调度工具，并把所有报错转成自然语言字符串返回给大模型（不让程序崩溃）。
@@ -83,7 +90,8 @@ def execute_tool(name: str, raw_arguments: str) -> str:
     # is None 判断是否为空（Python 里判断空值固定用 is None，不用 == None）
     if spec is None:
         # f"..." 叫 f-string，花括号 {name} 会直接替换成变量的值
-        return f"错误：未知工具 {name}，请仅调用已提供的白名单工具。"
+        result=ToolExecutionResult(False,f"错误：未知工具 {name}，请仅调用已提供的白名单工具。","UNKNOWN_TOOL")
+        return result
 
     # try ... except ... 对应 Java 的 try ... catch ...
     try:
@@ -95,13 +103,13 @@ def execute_tool(name: str, raw_arguments: str) -> str:
         output = spec.func(validated_params)
 
         # 3. 序列化返回：把 Output 对象转成 JSON 字符串，方便作为 tool message 喂回给大模型
-        return output.model_dump_json()
+        return ToolExecutionResult(True,output.model_dump_json(),None)
 
     # 精准捕获 Pydantic 的校验异常，并把异常对象命名为 e
     except ValidationError as e:
         # 不让程序崩掉，而是把具体错在哪里的信息拼成字符串返回，让大模型看懂后自己修正重试
-        return f"参数校验失败，请根据报错修正参数后重试：{e}"
-
+        return ToolExecutionResult(False,f"参数校验失败，请根据报错修正参数后重试：{e}","VALIDATION_ERROR")
+ 
 
 # ==================== 6. 本地自测入口 ====================
 # 只有直接运行本文件（如 python -m tools.registry）时，下面代码才会执行；
